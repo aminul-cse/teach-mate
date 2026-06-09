@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Attendance from '../components/teacher/Attendance';
 import Marks from '../components/teacher/Marks';
-import axios from 'axios';
+import api from '../api';
 
 const TeacherDashboard = () => {
   const { currentUser, logout } = useAuth();
@@ -20,7 +20,7 @@ const TeacherDashboard = () => {
       setLoading(true);
       setError('');
       
-      const response = await axios.get('/api/teacher/assigned');
+      const response = await api.get('/api/teacher/assigned');
       
       // Format the data for easier use in components
       const formattedData = {

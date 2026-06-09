@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const Attendance = ({ assignedData }) => {
   const [selectedCourse, setSelectedCourse] = useState('');
@@ -21,7 +21,7 @@ const Attendance = ({ assignedData }) => {
   const fetchStudents = async () => {
     setFetchingStudents(true);
     try {
-      const response = await axios.get(`/api/teacher/students/${selectedCourse}/${selectedSection}`);
+      const response = await api.get(`/api/teacher/students/${selectedCourse}/${selectedSection}`);
       setStudents(response.data);
       
       // Initialize attendance records with 'present' as default
@@ -70,7 +70,7 @@ const Attendance = ({ assignedData }) => {
 
       // Submit each attendance record
       for (const record of attendanceData) {
-        await axios.post('/api/teacher/attendance', record);
+        await api.post('/api/teacher/attendance', record);
       }
 
       setMessage('Attendance recorded successfully');

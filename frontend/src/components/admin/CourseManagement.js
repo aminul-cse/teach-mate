@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const CourseManagement = () => {
   const [courses, setCourses] = useState([]);
@@ -17,7 +17,7 @@ const CourseManagement = () => {
 
   const fetchCourses = async () => {
     try {
-      const response = await axios.get('/api/admin/courses');
+      const response = await api.get('/api/admin/courses');
       setCourses(response.data);
     } catch (error) {
       console.error('Error fetching courses:', error);
@@ -31,7 +31,7 @@ const CourseManagement = () => {
     setMessage('');
 
     try {
-      await axios.post('/api/admin/courses', formData);
+      await api.post('/api/admin/courses', formData);
       setMessage('Course created successfully');
       setFormData({ name: '', code: '', description: '' });
       fetchCourses();
@@ -50,7 +50,7 @@ const deleteCourse = async (courseId) => {
   }
 
   try {
-    await axios.delete(`/api/admin/courses/${courseId}`);
+    await api.delete(`/api/admin/courses/${courseId}`);
     setMessage('Course deleted successfully');
     fetchCourses();
   } catch (error) {

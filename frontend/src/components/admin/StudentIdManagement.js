@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const StudentManagement = () => {
   const [students, setStudents] = useState([]);
@@ -17,7 +17,7 @@ const StudentManagement = () => {
 
   const fetchStudents = async () => {
     try {
-      const response = await axios.get('/api/admin/students');
+      const response = await api.get('/api/admin/students');
       setStudents(response.data);
     } catch (error) {
       console.error('Error fetching students:', error);
@@ -26,7 +26,7 @@ const StudentManagement = () => {
 
   const fetchAssignments = async () => {
     try {
-      const response = await axios.get('/api/admin/assignments');
+      const response = await api.get('/api/admin/assignments');
       setAssignments(response.data);
     } catch (error) {
       console.error('Error fetching assignments:', error);
@@ -71,7 +71,7 @@ const StudentManagement = () => {
       }
 
       // Create students in batch using assignmentId
-      await axios.post('/api/admin/students/batch', {
+      await api.post('/api/admin/students/batch', {
         assignmentId: selectedAssignment,
         studentIds: generatedIds
       });
@@ -94,7 +94,7 @@ const StudentManagement = () => {
     }
 
     try {
-      await axios.delete(`/api/admin/students/${studentId}`);
+      await api.delete(`/api/admin/students/${studentId}`);
       setMessage('Student deleted successfully');
       fetchStudents();
     } catch (error) {
@@ -109,7 +109,7 @@ const StudentManagement = () => {
     }
 
     try {
-      const response = await axios.delete('/api/admin/students/range', {
+      const response = await api.delete('/api/admin/students/range', {
         data: { assignmentId, startId: start, endId: end }
       });
       setMessage(response.data.message);
@@ -126,7 +126,7 @@ const StudentManagement = () => {
     }
 
     try {
-      const response = await axios.delete(`/api/admin/students/bulk/${assignmentId}`);
+      const response = await api.delete(`/api/admin/students/bulk/${assignmentId}`);
       setMessage(response.data.message);
       fetchStudents();
     } catch (error) {
@@ -141,7 +141,7 @@ const StudentManagement = () => {
     }
 
     try {
-      await axios.delete(`/api/admin/assignments/${assignmentId}`);
+      await api.delete(`/api/admin/assignments/${assignmentId}`);
       setMessage('Assignment and ID range deleted successfully');
       fetchAssignments();
     } catch (error) {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const StudentMarks = () => {
   const [marks, setMarks] = useState([]);
@@ -13,7 +13,7 @@ const StudentMarks = () => {
   const fetchMarks = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/student/marks');
+      const response = await api.get('/api/student/marks');
       setMarks(response.data);
     } catch (error) {
       console.error('Error fetching marks:', error);

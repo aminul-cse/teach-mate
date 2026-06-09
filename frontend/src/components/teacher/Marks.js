@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const Marks = ({ assignedData }) => {
   const [selectedCourse, setSelectedCourse] = useState('');
@@ -21,7 +21,7 @@ const Marks = ({ assignedData }) => {
   const fetchStudents = async () => {
     setFetchingStudents(true);
     try {
-      const response = await axios.get(`/api/teacher/students/${selectedCourse}/${selectedSection}`);
+      const response = await api.get(`/api/teacher/students/${selectedCourse}/${selectedSection}`);
       setStudents(response.data);
       
       // Initialize marks data with empty values
@@ -69,7 +69,7 @@ const Marks = ({ assignedData }) => {
 
       // Submit each marks record
       for (const record of marksToSubmit) {
-        await axios.post('/api/teacher/marks', record);
+        await api.post('/api/teacher/marks', record);
       }
 
       setMessage('Marks recorded successfully');

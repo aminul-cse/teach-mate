@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
 
 const TeacherManagement = () => {
   const [teachers, setTeachers] = useState([]);
@@ -17,7 +17,7 @@ const TeacherManagement = () => {
 
   const fetchTeachers = async () => {
     try {
-      const response = await axios.get('/api/admin/teachers');
+      const response = await api.get('/api/admin/teachers');
       setTeachers(response.data);
     } catch (error) {
       console.error('Error fetching teachers:', error);
@@ -31,7 +31,7 @@ const TeacherManagement = () => {
     setMessage('');
 
     try {
-      await axios.post('/api/admin/teachers', formData);
+      await api.post('/api/admin/teachers', formData);
       setMessage('Teacher created successfully');
       setFormData({ name: '', email: '', password: '' });
       fetchTeachers();
@@ -50,7 +50,7 @@ const deleteTeacher = async (teacherId) => {
   }
 
   try {
-    await axios.delete(`/api/admin/teachers/${teacherId}`);
+    await api.delete(`/api/admin/teachers/${teacherId}`);
     setMessage('Teacher deleted successfully');
     fetchTeachers();
   } catch (error) {

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import StudentAttendance from '../components/student/StudentAttendance';
 import StudentMarks from '../components/student/StudentMarks';
-import axios from 'axios';
+import api from '../api';
 
 const StudentDashboard = () => {
   const { currentUser, logout } = useAuth();
@@ -18,7 +18,7 @@ const StudentDashboard = () => {
   const fetchStudentProfile = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/student/profile');
+      const response = await api.get('/api/student/profile');
       setStudentProfile(response.data);
     } catch (error) {
       console.error('Error fetching student profile:', error);

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../api';
+
 
 const AssignmentManagement = () => {
   const [teachers, setTeachers] = useState([]);
@@ -23,7 +24,7 @@ const AssignmentManagement = () => {
 
   const fetchTeachers = async () => {
     try {
-      const response = await axios.get('/api/admin/teachers');
+      const response = await api.get('/api/admin/teachers');
       setTeachers(response.data);
     } catch (error) {
       console.error('Error fetching teachers:', error);
@@ -32,7 +33,7 @@ const AssignmentManagement = () => {
 
   const fetchCourses = async () => {
     try {
-      const response = await axios.get('/api/admin/courses');
+      const response = await api.get('/api/admin/courses');
       setCourses(response.data);
     } catch (error) {
       console.error('Error fetching courses:', error);
@@ -41,7 +42,7 @@ const AssignmentManagement = () => {
 
   const fetchAssignments = async () => {
     try {
-      const response = await axios.get('/api/admin/assignments');
+      const response = await api.get('/api/admin/assignments');
       setAssignments(response.data);
     } catch (error) {
       console.error('Error fetching assignments:', error);
@@ -55,7 +56,7 @@ const AssignmentManagement = () => {
     setMessage('');
 
     try {
-      await axios.post('/api/admin/assign-course', formData);
+      await api.post('/api/admin/assign-course', formData);
       setMessage('Course assigned successfully with student ID range');
       setFormData({ 
         teacherId: '', 
@@ -86,7 +87,7 @@ const AssignmentManagement = () => {
     }
 
     try {
-      await axios.delete(`/api/admin/assignments/${assignmentId}`);
+      await api.delete(`/api/admin/assignments/${assignmentId}`);
       setMessage('Assignment removed successfully');
       fetchAssignments();
     } catch (error) {
